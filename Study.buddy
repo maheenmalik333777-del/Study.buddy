@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9b7bd8">
+
+<title>Study Buddy</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+:root{
+    --lavender:#9b7bd8;
+    --dark:#65449a;
+    --light:#f4efff;
+    --text:#302742;
+    --muted:#776f86;
+    --white:rgba(255,255,255,.9);
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:Arial, sans-serif;
+    color:var(--text);
+
+    background:
+    radial-gradient(circle at 10% 10%,#e7dbff,transparent 35%),
+    radial-gradient(circle at 90% 90%,#eadcff,transparent 35%),
+    linear-gradient(135deg,#fcfaff,#f0e8ff);
+}
+
+.container{
+    width:min(1100px,94%);
+    margin:auto;
+    padding:30px 0 80px;
+}
+
+.hidden{
+    display:none!important;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo{
+    width:62px;
+    height:62px;
+    display:grid;
+    place-items:center;
+    border-radius:20px;
+
+    font-size:30px;
+
+    background:
+    linear-gradient(135deg,#c6adf4,#8561c4);
+
+    box-shadow:
+    0 15px 35px rgba(100,70,150,.2);
+}
+
+.logo.small{
+    width:48px;
+    height:48px;
+    font-size:22px;
+    border-radius:15px;
+}
+
+.brand h1{
+    margin:0;
+    font-size:25px;
+}
+
+.brand p{
+    margin:4px 0 0;
+    color:var(--muted);
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+    background:var(--white);
+    border:1px solid rgba(100,70,150,.15);
+    border-radius:28px;
+    box-shadow:0 25px 70px rgba(80,60,120,.1);
+    backdrop-filter:blur(15px);
+}
+
+
+/* =========================
+   ONBOARDING
+========================= */
+
+#onboarding{
+    animation:fadeIn .5s ease;
+}
+
+.welcome{
+    max-width:650px;
+    margin:45px auto;
+    padding:45px;
+}
+
+.small-title{
+    color:var(--dark);
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+}
+
+h2{
+    font-size:clamp(30px,5vw,46px);
+    line-height:1.05;
+    margin:12px 0;
+}
+
+.description{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+form{
+    display:grid;
+    gap:17px;
+    margin-top:28px;
+}
+
+label{
+    display:grid;
+    gap:8px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px 15px;
+    border-radius:15px;
+    border:1px solid rgba(100,70,150,.15);
+    background:white;
+    color:var(--text);
+    font-size:15px;
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#a98be0;
+    box-shadow:0 0 0 4px rgba(155,123,216,.12);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.primary{
+    border:none;
+    border-radius:15px;
+    padding:15px 20px;
+
+    background:
+    linear-gradient(135deg,#aa8cdd,#7654b0);
+
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 12px 25px rgba(103,72,151,.22);
+
+    transition:.2s;
+}
+
+.primary:hover{
+    transform:translateY(-2px);
+}
+
+.secondary{
+    border:1px solid rgba(100,70,150,.15);
+    background:white;
+    color:var(--dark);
+    padding:10px 16px;
+    border-radius:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+#dashboard{
+    animation:fadeIn .5s ease;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:50px;
+}
+
+.hero{
+    text-align:center;
+    max-width:850px;
+    margin:auto;
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.question-box{
+    margin-top:28px;
+    padding:12px;
+
+    background:rgba(255,255,255,.8);
+
+    border:1px solid rgba(100,70,150,.15);
+
+    border-radius:22px;
+
+    box-shadow:
+    0 15px 45px rgba(78,57,116,.09);
+}
+
+.question-box textarea{
+    border:none;
+    background:transparent;
+    min-height:140px;
+    resize:vertical;
+}
+
+.question-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--muted);
+    font-size:12px;
+}
+
+
+/* =========================
+   QUICK TOPICS
+========================= */
+
+.quick{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+}
+
+.topic{
+    border:1px solid rgba(100,70,150,.15);
+    background:white;
+    color:var(--dark);
+    padding:10px 15px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.topic:hover{
+    background:#f4edff;
+}
+
+
+/* =========================
+   LOADING
+========================= */
+
+.loading{
+    max-width:800px;
+    margin:30px auto;
+    padding:22px;
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:white;
+    border-radius:20px;
+}
+
+.spinner{
+    width:38px;
+    height:38px;
+
+    border:4px solid #e3daf3;
+    border-top-color:#8060b8;
+
+    border-radius:50%;
+
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+/* =========================
+   RESULTS
+========================= */
+
+.results{
+    max-width:900px;
+    margin:30px auto;
+
+    display:grid;
+    gap:18px;
+}
+
+.result-card{
+    background:white;
+    border-radius:25px;
+    padding:28px;
+
+    box-shadow:
+    0 15px 45px rgba(78,57,116,.08);
+}
+
+.result-card h3{
+    font-size:23px;
+}
+
+.explanation{
+    line-height:1.8;
+    white-space:pre-wrap;
+}
+
+.keypoints{
+    line-height:1.8;
+}
+
+
+/* =========================
+   MCQS
+========================= */
+
+.mcq{
+    padding:20px 0;
+    border-top:1px solid #eee;
+}
+
+.mcq:first-child{
+    border-top:none;
+}
+
+.options{
+    display:grid;
+    gap:9px;
+    margin:15px 0;
+}
+
+.option{
+    text-align:left;
+    border:1px solid rgba(100,70,150,.15);
+    background:white;
+    padding:13px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.option:hover{
+    background:#f5efff;
+}
+
+.correct{
+    background:#e8ddff!important;
+    border-color:#9b7bd8!important;
+}
+
+.wrong{
+    background:#ffe8e8!important;
+    border-color:#dd9b9b!important;
+}
+
+
+/* =========================
+   FLASHCARDS
+========================= */
+
+.flashcards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.flashcard{
+    min-height:160px;
+    padding:20px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(145deg,#fff,#f3ebff);
+
+    border:1px solid rgba(100,70,150,.15);
+
+    cursor:pointer;
+}
+
+.flashcard small{
+    color:var(--dark);
+    font-weight:bold;
+}
+
+.flashcard strong{
+    display:block;
+    margin-top:10px;
+    font-size:17px;
+}
+
+.flashcard p{
+    color:var(--muted);
+    line-height:1.5;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+
+    display:grid;
+    place-items:center;
+
+    padding:20px;
+
+    background:rgba(40,30,60,.4);
+
+    z-index:100;
+}
+
+.modal-content{
+    width:min(560px,100%);
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:18px;
+    top:12px;
+
+    border:none;
+    background:none;
+
+    font-size:30px;
+    cursor:pointer;
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.error{
+    max-width:900px;
+    margin:20px auto;
+    padding:16px;
+
+    background:#fff0f0;
+    color:#9b3d3d;
+
+    border-radius:15px;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:650px){
+
+    .container{
+        width:94%;
+        padding-top:20px;
+    }
+
+    .welcome{
+        margin:25px auto;
+        padding:25px;
+    }
+
+    .header{
+        align-items:flex-start;
+    }
+
+    .flashcards{
+        grid-template-columns:1fr;
+    }
+
+    .question-footer{
+        gap:10px;
+        align-items:flex-end;
+    }
+
+    h2{
+        font-size:31px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- ==================================================
+     WELCOME / PROFILE PAGE
+================================================== -->
+
+<section id="onboarding">
+
+    <div class="brand">
+
+        <div class="logo">
+            📚
+        </div>
+
+        <div>
+
+            <h1>
+                Study Buddy
+            </h1>
+
+            <p>
+                Your friendly AI study companion
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="card welcome">
+
+        <span class="small-title">
+            WELCOME TO STUDY BUDDY
+        </span>
+
+
+        <h2>
+            Let's make studying easier ✨
+        </h2>
+
+
+        <p class="description">
+
+            Tell us a little about yourself.
+            Study Buddy will use your information
+            to personalize your learning experience.
+
+        </p>
+
+
+        <form id="profileForm">
+
+
+            <label>
+
+                Your name
+
+                <input
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+
+                Your class
+
+                <select
+                    id="className"
+                    required
+                >
+
+                    <option value="">
+                        Select your class
+                    </option>
+
+                    <option>Class 5</option>
+                    <option>Class 6</option>
+                    <option>Class 7</option>
+                    <option>Class 8</option>
+                    <option>Class 9</option>
+                    <option>Class 10</option>
+                    <option>Class 11</option>
+                    <option>Class 12</option>
+
+                    <option>O-Level</option>
+                    <option>A-Level</option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Your board
+
+                <select
+                    id="board"
+                    required
+                >
+
+                    <option value="">
+                        Select your board
+                    </option>
+
+                    <option>
+                        Federal Board
+                    </option>
+
+                    <option>
+                        Punjab Board
+                    </option>
+
+                    <option>
+                        Sindh Board
+                    </option>
+
+                    <option>
+                        Cambridge
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Preferred language
+
+                <select
+                    id="language"
+                    required
+                >
+
+                </select>
+
+            </label>
+
+
+            <button
+                class="primary"
+                type="submit"
+            >
+
+                Continue →
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     MAIN PAGE
+================================================== -->
+
+<section
+    id="dashboard"
+    class="hidden"
+>
+
+
+<header class="header">
+
+
+    <div class="brand">
+
+        <div class="logo small">
+            📚
+        </div>
+
+        <div>
+
+            <h1>
+                Study Buddy
+            </h1>
+
+            <p id="welcome">
+                Welcome!
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="secondary"
+        id="profileButton"
+    >
+
+        Profile
+
+    </button>
+
+
+</header>
+
+
+
+<div class="hero">
+
+
+    <span class="small-title">
+        YOUR AI STUDY SPACE
+    </span>
+
+
+    <h2>
+        What would you like to learn today? 💜
+    </h2>
+
+
+    <p>
+
+        Ask a question about any topic
+        and Study Buddy will help you understand it.
+
+    </p>
+
+
+    <form
+        id="studyForm"
+        class="question-box"
+    >
+
+
+        <textarea
+            id="question"
+            maxlength="4000"
+            required
+            placeholder="Example: Explain photosynthesis in very simple words..."
+        ></textarea>
+
+
+        <div class="question-footer">
+
+            <span id="counter">
+                0 / 4000
+            </span>
+
+
+            <button
+                class="primary"
+                type="submit"
+            >
+
+                ✨ Teach Me
+
+            </button>
+
+        </div>
+
+
+    </form>
+
+
+    <div class="quick">
+
+        <button
+            class="topic"
+            data-topic="Explain photosynthesis in simple words."
+        >
+            🌱 Photosynthesis
+        </button>
+
+        <button
+            class="topic"
+            data-topic="Explain Newton's laws of motion in simple words."
+        >
+            ⚙️ Physics
+        </button>
+
+        <button
+            class="topic"
+            data-topic="Explain the basics of algebra."
+        >
+            ➗ Algebra
+        </button>
+
+        <button
+            class="topic"
+            data-topic="Explain the human digestive system."
+        >
+            🧬 Biology
+        </button>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- LOADING -->
+
+<div
+    id="loading"
+    class="loading hidden"
+>
+
+    <div class="spinner"></div>
+
+    <div>
+
+        <strong>
+            Study Buddy is thinking...
+        </strong>
+
+        <p>
+            Creating your explanation,
+            MCQs and flashcards...
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ERROR -->
+
+<div
+    id="error"
+    class="error hidden"
+></div>
+
+
+
+<!-- RESULTS -->
+
+<section
+    id="results"
+    class="results hidden"
+></section>
+
+
+</section>
+
+</div>
+
+
+
+<!-- ==================================================
+     PROFILE MODAL
+================================================== -->
+
+<div
+    id="profileModal"
+    class="modal hidden"
+>
+
+<div class="modal-content">
+
+
+<button
+    class="close"
+    id="closeModal"
+>
+    ×
+</button>
+
+
+<h2>
+    Your Profile
+</h2>
+
+
+<form id="editForm">
+
+
+<label>
+
+    Name
+
+    <input id="editName" required>
+
+</label>
+
+
+<label>
+
+    Class
+
+    <select id="editClass" required>
+
+        <option>Class 5</option>
+        <option>Class 6</option>
+        <option>Class 7</option>
+        <option>Class 8</option>
+        <option>Class 9</option>
+        <option>Class 10</option>
+        <option>Class 11</option>
+        <option>Class 12</option>
+
+        <option>O-Level</option>
+        <option>A-Level</option>
+
+    </select>
+
+</label>
+
+
+<label>
+
+    Board
+
+    <select id="editBoard">
+
+        <option>Federal Board</option>
+        <option>Punjab Board</option>
+        <option>Sindh Board</option>
+        <option>Cambridge</option>
+
+    </select>
+
+</label>
+
+
+<label>
+
+    Language
+
+    <select id="editLanguage">
+    </select>
+
+</label>
+
+
+<button
+    class="primary"
+    type="submit"
+>
+
+    Save Changes
+
+</button>
+
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+
+/* ==================================================
+   LANGUAGES
+================================================== */
+
+const languages = [
+
+"English",
+"Urdu",
+"Spanish",
+"Chinese",
+"Arabic",
+"French",
+"German",
+"Portuguese",
+"Russian",
+"Japanese",
+"Korean",
+"Hindi",
+"Bengali",
+"Turkish",
+"Italian",
+"Dutch",
+"Persian",
+"Punjabi",
+"Malay",
+"Indonesian",
+"Swahili",
+"Tamil",
+"Telugu",
+"Marathi",
+"Gujarati",
+"Polish",
+"Ukrainian"
+
+];
+
+
+function fillLanguages(select){
+
+    select.innerHTML =
+        languages.map(
+            language =>
+            `<option>${language}</option>`
+        ).join("");
+
+}
+
+
+fillLanguages(
+    document.getElementById("language")
+);
+
+fillLanguages(
+    document.getElementById("editLanguage")
+);
+
+
+
+/* ==================================================
+   PROFILE
+================================================== */
+
+let profile =
+    JSON.parse(
+        localStorage.getItem(
+            "studyBuddyProfile"
+        )
+    );
+
+
+const onboarding =
+    document.getElementById(
+        "onboarding"
+    );
+
+const dashboard =
+    document.getElementById(
+        "dashboard"
+    );
+
+
+function showDashboard(){
+
+    onboarding.classList.add("hidden");
+
+    dashboard.classList.remove("hidden");
+
+    document.getElementById(
+        "welcome"
+    ).textContent =
+        "Hi " +
+        profile.name +
+        "! Ready to learn something new?";
+
+}
+
+
+if(profile){
+
+    showDashboard();
+
+}
+
+
+
+/* ==================================================
+   PROFILE FORM
+================================================== */
+
+document
+.getElementById("profileForm")
+.addEventListener(
+    "submit",
+    function(event){
+
+        event.preventDefault();
+
+
+        profile = {
+
+            name:
+                document
+                .getElementById("name")
+                .value,
+
+            className:
+                document
+                .getElementById("className")
+                .value,
+
+            board:
+                document
+                .getElementById("board")
+                .value,
+
+            language:
+                document
+                .getElementById("language")
+                .value
+
+        };
+
+
+        localStorage.setItem(
+            "studyBuddyProfile",
+            JSON.stringify(profile)
+        );
+
+
+        showDashboard();
+
+    }
+);
+
+
+
+/* ==================================================
+   CHARACTER COUNTER
+================================================== */
+
+document
+.getElementById("question")
+.addEventListener(
+    "input",
+    function(){
+
+        document.getElementById(
+            "counter"
+        ).textContent =
+            this.value.length +
+            " / 4000";
+
+    }
+);
+
+
+
+/* ==================================================
+   QUICK TOPICS
+================================================== */
+
+document
+.querySelectorAll(".topic")
+.forEach(
+    button => {
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                document.getElementById(
+                    "question"
+                ).value =
+                    this.dataset.topic;
+
+
+                document.getElementById(
+                    "counter"
+                ).textContent =
+                    this.dataset.topic.length +
+                    " / 4000";
+
+            }
+        );
+
+    }
+);
+
+
+
+/* ==================================================
+   STUDY REQUEST
+================================================== */
+
+document
+.getElementById("studyForm")
+.addEventListener(
+    "submit",
+    async function(event){
+
+        event.preventDefault();
+
+
+        const question =
+            document
+            .getElementById("question")
+            .value
+            .trim();
+
+
+        if(!question)
+            return;
+
+
+        const loading =
+            document.getElementById(
+                "loading"
+            );
+
+        const results =
+            document.getElementById(
+                "results"
+            );
+
+        const error =
+            document.getElementById(
+                "error"
+            );
+
+
+        loading.classList.remove(
+            "hidden"
+        );
+
+        results.classList.add(
+            "hidden"
+        );
+
+        error.classList.add(
+            "hidden"
+        );
+
+
+        /*
+        IMPORTANT:
+
+        A REAL AI API CALL SHOULD
+        GO TO YOUR SECURE BACKEND.
+
+        Example endpoint:
+
+        /api/study
+
+        The frontend should NEVER
+        contain your private AI key.
+        */
+
+
+        try{
+
+            const response =
+                await fetch(
+                    "/api/study",
+                    {
+
+                        method:"POST",
+
+                        headers:{
+                            "Content-Type":
+                            "application/json"
+                        },
+
+                        body:
+                        JSON.stringify({
+
+                            ...profile,
+
+                            question
+
+                        })
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if(!response.ok){
+
+                throw new Error(
+                    data.error ||
+                    "AI service unavailable."
+                );
+
+            }
+
+
+            displayResults(
+                data
+            );
+
+
+        }
+
+        catch(err){
+
+            error.textContent =
+                err.message;
+
+
+            error.classList.remove(
+                "hidden"
+            );
+
+        }
+
+        finally{
+
+            loading.classList.add(
+                "hidden"
+            );
+
+        }
+
+    }
+);
+
+
+
+/* ==================================================
+   DISPLAY AI RESULTS
+================================================== */
+
+function safe(text){
+
+    return String(
+        text || ""
+    )
+
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+
+function displayResults(data){
+
+    const results =
+        document.getElementById(
+            "results"
+        );
+
+
+    const points =
+        (data.keyPoints || [])
+        .map(
+            point =>
+            `<li>${safe(point)}</li>`
+        )
+        .join("");
+
+
+    const mcqs =
+        (data.mcqs || [])
+        .map(
+            (mcq,index) => `
+
+            <div class="mcq">
+
+                <strong>
+
+                    ${index+1}.
+                    ${safe(mcq.question)}
+
+                </strong>
+
+
+                <div class="options">
+
+                    ${(mcq.options || [])
+                    .map(
+                        (option,i) => `
+
+                        <button
+                            class="option"
+                            data-answer="${i}"
+                            data-correct="${mcq.answer}"
+                        >
+
+                            ${String.fromCharCode(65+i)}.
+
+                            ${safe(option)}
+
+                        </button>
+
+                    `
+                    )
+                    .join("")}
+
+                </div>
+
+
+                <p>
+
+                    ${safe(
+                        mcq.explanation
+                    )}
+
+                </p>
+
+            </div>
+
+        `
+        )
+        .join("");
+
+
+    const flashcards =
+        (data.flashcards || [])
+        .map(
+            (card,index) => `
+
+            <div class="flashcard">
+
+                <small>
+                    FLASHCARD ${index+1}
+                </small>
+
+
+                <strong>
+                    ${safe(card.front)}
+                </strong>
+
+
+                <p>
+                    ${safe(card.back)}
+                </p>
+
+            </div>
+
+        `
+        )
+        .join("");
+
+
+    results.innerHTML = `
+
+
+        <!-- EXPLANATION -->
+
+        <article class="result-card">
+
+            <span class="small-title">
+                SIMPLE EXPLANATION
+            </span>
+
+
+            <h3>
+                ${safe(data.title)}
+            </h3>
+
+
+            <div class="explanation">
+
+                ${safe(
+                    data.explanation
+                )}
+
+            </div>
+
+
+            <h3>
+                Key Points
+            </h3>
+
+
+            <ul class="keypoints">
+
+                ${points}
+
+            </ul>
+
+        </article>
+
+
+
+        <!-- MCQS -->
+
+        <article class="result-card">
+
+            <span class="small-title">
+                PRACTICE
+            </span>
+
+
+            <h3>
+                MCQs 🧠
+            </h3>
+
+
+            ${mcqs}
+
+        </article>
+
+
+
+        <!-- FLASHCARDS -->
+
+        <article class="result-card">
+
+            <span class="small-title">
+                REVISION
+            </span>
+
+
+            <h3>
+                Flashcards 🃏
+            </h3>
+
+
+            <div class="flashcards">
+
+                ${flashcards}
+
+            </div>
+
+        </article>
+
+    `;
+
+
+    results.classList.remove(
+        "hidden"
+    );
+
+
+    /* MCQ BUTTONS */
+
+    document
+    .querySelectorAll(".option")
+    .forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                function(){
+
+                    const selected =
+                        Number(
+                            this.dataset.answer
+                        );
+
+
+                    const correct =
+                        Number(
+                            this.dataset.correct
+                        );
+
+
+                    this
+                    .parentElement
+                    .querySelectorAll(
+                        ".option"
+                    )
+                    .forEach(
+                        b =>
+                        b.disabled = true
+                    );
+
+
+                    if(
+                        selected ===
+                        correct
+                    ){
+
+                        this.classList.add(
+                            "correct"
+                        );
+
+                    }
+
+                    else{
+
+                        this.classList.add(
+                            "wrong"
+                        );
+
+
+                        this
+                        .parentElement
+                        .querySelector(
+                            `[data-answer="${correct}"]`
+                        )
+                        ?.classList.add(
+                            "correct"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+    results.scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+
+/* ==================================================
+   PROFILE EDIT
+================================================== */
+
+document
+.getElementById("profileButton")
+.addEventListener(
+    "click",
+    function(){
+
+        document.getElementById(
+            "editName"
+        ).value =
+            profile.name;
+
+
+        document.getElementById(
+            "editClass"
+        ).value =
+            profile.className;
+
+
+        document.getElementById(
+            "editBoard"
+        ).value =
+            profile.board;
+
+
+        document.getElementById(
+            "editLanguage"
+        ).value =
+            profile.language;
+
+
+        document.getElementById(
+            "profileModal"
+        ).classList.remove(
+            "hidden"
+        );
+
+    }
+);
+
+
+
+/* CLOSE MODAL */
+
+document
+.getElementById("closeModal")
+.addEventListener(
+    "click",
+    function(){
+
+        document.getElementById(
+            "profileModal"
+        ).classList.add(
+            "hidden"
+        );
+
+    }
+);
+
+
+
+/* SAVE PROFILE */
+
+document
+.getElementById("editForm")
+.addEventListener(
+    "submit",
+    function(event){
+
+        event.preventDefault();
+
+
+        profile = {
+
+            name:
+                document.getElementById(
+                    "editName"
+                ).value,
+
+            className:
+                document.getElementById(
+                    "editClass"
+                ).value,
+
+            board:
+                document.getElementById(
+                    "editBoard"
+                ).value,
+
+            language:
+                document.getElementById(
+                    "editLanguage"
+                ).value
+
+        };
+
+
+        localStorage.setItem(
+            "studyBuddyProfile",
+            JSON.stringify(profile)
+        );
+
+
+        document.getElementById(
+            "profileModal"
+        ).classList.add(
+            "hidden"
+        );
+
+
+        showDashboard();
+
+    }
+);
+
+
+</script>
+
+</body>
+</html>
